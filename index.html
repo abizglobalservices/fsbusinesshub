@@ -7,7 +7,7 @@
     <title>FS Business Hub - Your Gateway to Success</title>
     <link rel="icon" type="image/png" sizes="64x64" href="assets/images/favicon.png?v=19">
     <link rel="apple-touch-icon" href="assets/images/fs-logo.png">
-    <link rel="stylesheet" href="assets/css/style.css?v=20">
+    <link rel="stylesheet" href="assets/css/style.css?v=21">
     <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"></noscript>
     <link rel="preload" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
@@ -25,6 +25,7 @@
 </head>
 
 <body>
+    <div id="scroll-progress" aria-hidden="true"></div>
 
     <!-- Loading Screen -->
     <div id="loadingScreen" class="loading-screen">
@@ -61,7 +62,7 @@
                     <li><a href="#services">Services</a></li>
                     <li><a href="#packages">Packages</a></li>
                     <li><a href="#why-us">Why Us</a></li>
-                    <li><a href="#why-us">Reviews</a></li>
+                    <li><a href="#testimonials">Reviews</a></li>
                     <li><a href="#contact-form" class="btn-primary">Contact Us</a></li>
                 </ul>
             </nav>
@@ -556,6 +557,33 @@
 
     
 
+    <!-- How It Works (FS v3) -->
+    <section id="how-it-works" class="section how-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>How It Works</h2>
+                <p>Three simple steps, we handle the rest.</p>
+            </div>
+            <div class="how-steps">
+                <div class="how-step">
+                    <div class="how-number">1</div>
+                    <h3>Apply</h3>
+                    <p>Tell us what you need on WhatsApp or through the contact form. It takes a minute.</p>
+                </div>
+                <div class="how-step">
+                    <div class="how-number">2</div>
+                    <h3>Documents</h3>
+                    <p>We prepare, check and organise your documents and paperwork for you.</p>
+                </div>
+                <div class="how-step">
+                    <div class="how-number">3</div>
+                    <h3>Approval</h3>
+                    <p>We submit your application, follow up with the authorities and deliver your approval.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Visa Services Section (Revamped Layout) -->
     <section id="visa-services" class="section">
         <div class="container">
@@ -565,6 +593,28 @@
                     <p>Fast, reliable visa processing. We handle the paperwork.</p>
                 </div>
                 <a href="#contact" class="view-all-link">View All Countries <i class="fas fa-arrow-right"></i></a>
+            </div>
+
+            <div class="globe-wrap" id="globe-wrap">
+                <div class="globe-canvas-holder">
+                    <canvas id="globe-canvas" aria-label="Interactive 3D globe showing our visa countries"></canvas>
+                    <p class="globe-fallback-note">Interactive globe: drag to rotate. Tap a country below to find it.</p>
+                </div>
+                <div class="globe-side">
+                    <h3>Visas, worldwide</h3>
+                    <p>We process tourist and business visas for the countries below. Drag the globe or tap a country to find it.</p>
+                    <div class="globe-chips">
+                        <button type="button" class="globe-chip" data-lat="41.15" data-lon="20.17">Albania</button>
+                        <button type="button" class="globe-chip" data-lat="28.03" data-lon="1.66">Algeria</button>
+                        <button type="button" class="globe-chip" data-lat="-25.27" data-lon="133.77">Australia</button>
+                        <button type="button" class="globe-chip" data-lat="26.02" data-lon="50.55">Bahrain</button>
+                        <button type="button" class="globe-chip" data-lat="37.09" data-lon="-95.71">USA</button>
+                        <button type="button" class="globe-chip" data-lat="55.37" data-lon="-3.43">UK</button>
+                        <button type="button" class="globe-chip" data-lat="56.13" data-lon="-106.34">Canada</button>
+                        <button type="button" class="globe-chip" data-lat="48.85" data-lon="2.35">Schengen</button>
+                    </div>
+                    <p class="globe-home"><span class="globe-dot-white"></span> White marker: UAE, our home base</p>
+                </div>
             </div>
 
             <div class="visa-grid">
@@ -775,6 +825,45 @@
                     <p>Our dedicated support team is available round the clock to assist you.</p>
                 </div>
             </div>
+        </div>
+    </section>
+
+    <!-- Testimonials (FS v3 - SAMPLE reviews only, replace with real client reviews) -->
+    <section id="testimonials" class="section testimonials-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>What Our Clients Say</h2>
+                <p>Sample reviews for now. Real client reviews will replace these.</p>
+            </div>
+            <div class="testimonials-slider" id="testimonials-slider">
+                <div class="testimonial-slide active">
+                    <p class="testimonial-sample">SAMPLE REVIEW</p>
+                    <div class="testimonial-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                    <p class="testimonial-text">"The team handled my business setup from start to finish. The paperwork was clear, the updates were quick, and I knew exactly what was happening at every step."</p>
+                    <p class="testimonial-name">Sample Client 1</p>
+                    <p class="testimonial-role">Business Setup, Dubai</p>
+                </div>
+                <div class="testimonial-slide">
+                    <p class="testimonial-sample">SAMPLE REVIEW</p>
+                    <div class="testimonial-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                    <p class="testimonial-text">"My freelance permit was processed much faster than I expected. Everything was explained in simple words, with no hidden steps or surprise fees."</p>
+                    <p class="testimonial-name">Sample Client 2</p>
+                    <p class="testimonial-role">Freelance Permit, 2 Years</p>
+                </div>
+                <div class="testimonial-slide">
+                    <p class="testimonial-sample">SAMPLE REVIEW</p>
+                    <div class="testimonial-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                    <p class="testimonial-text">"They guided our family through the Golden Visa process patiently and professionally. We always got a straight answer when we asked a question."</p>
+                    <p class="testimonial-name">Sample Client 3</p>
+                    <p class="testimonial-role">Golden Visa, Family</p>
+                </div>
+            </div>
+            <div class="testimonial-controls">
+                <button type="button" id="testimonial-prev" class="nav-btn" aria-label="Previous review"><i class="fas fa-chevron-left"></i></button>
+                <div class="testimonial-dots" id="testimonial-dots"></div>
+                <button type="button" id="testimonial-next" class="nav-btn" aria-label="Next review"><i class="fas fa-chevron-right"></i></button>
+            </div>
+            <p class="testimonial-note">These are sample reviews only, not real client feedback. Please send real client reviews to replace them.</p>
         </div>
     </section>
 
@@ -1102,6 +1191,8 @@
         });
     </script>
     <script src="assets/js/script.js?v=19" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.152.2/three.min.js" defer></script>
+    <script src="assets/js/fs-animations.js?v=3" defer></script>
     <!-- ===== Contact Form Popup Modal ===== -->
     <div id="formPopupOverlay" style="
         display:none;position:fixed;inset:0;z-index:9999;

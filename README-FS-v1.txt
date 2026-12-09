@@ -47,3 +47,14 @@ FILES
 - assets/images/ (FS logos + generic Dubai/service photos from GM)
 
 UPLOAD: upload the contents of this folder to public_html, same as GM.
+
+
+v3 (2026-12-09) - Animations and UI:
+1. Scroll reveal on every section (fs-animations.js)
+2. Stats counter on data-count numbers
+3. Interactive 3D globe in Visa section (Three.js 0.152.2 CDN, lazy, pauses off-screen, drag on mobile)
+4. How It Works 3-step timeline (Apply, Documents, Approval)
+5. Testimonials slider at #testimonials - SAMPLE reviews only, replace with real ones
+6. Service card hover lift + image zoom
+7. Shrinking header + gold scroll progress bar
+Note: GitHub Pages is static only, contact.php and ai-nav.php do not run there.
