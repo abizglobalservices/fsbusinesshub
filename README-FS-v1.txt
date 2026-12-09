@@ -1,4 +1,5 @@
-FS BUSINESS HUB - Website v1 (2026-12-09)
+FS BUSINESS HUB - Website v2 (2026-12-09)
+Fixes: hero watermark opacity .65 -> .92 with lighter overlay; package buttons width:auto so they fit centred; disclaimer shortened into a clean Important Notice card.
 Built from the GM Business Hub reference, rebranded for FS Business Hub.
 Same layout, sections and services structure as GM. No GM branding,
 phone, email, licence, Instagram reels or credentials were copied.
