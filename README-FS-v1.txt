@@ -1,0 +1,48 @@
+FS BUSINESS HUB - Website v1 (2026-12-09)
+Built from the GM Business Hub reference, rebranded for FS Business Hub.
+Same layout, sections and services structure as GM. No GM branding,
+phone, email, licence, Instagram reels or credentials were copied.
+
+WHAT WAS CHANGED
+- Name: FS Business Hub everywhere (title, header, footer, disclaimer, contact)
+- Logo: FS monogram from the client's JPEG, cleaned to transparent PNG
+  - assets/images/fs-logo.png (black, for light backgrounds)
+  - assets/images/fs-logo-white.png (white, for the dark hero watermark)
+  - assets/images/logo-header.png (FS monogram + "FS BUSINESS HUB" text)
+  - assets/images/favicon.png (64x64)
+- Colours: GM blue (#004aad etc.) replaced with black / dark grey to match
+  the FS logo. Gold accent #f7b731 kept. Green check icons kept.
+- Loading screen now spells FS BUSINESS HUB.
+- Instagram: GM's 5 reels REMOVED. Latest Updates section is a placeholder
+  until the client's own reel links are provided.
+- Social links assumed from the name: facebook.com/fsbusinesshub and
+  instagram.com/fsbusinesshub - confirm or correct them.
+- Email assumed: info@fsbusinesshub.com - confirm the domain.
+
+PLACEHOLDERS - MUST BE REPLACED BEFORE GOING LIVE
+1. Phone / WhatsApp: +971 00 000 0000 (wa.me/971000000000) - 26 links.
+   Send the real number and I will replace all 26 in one pass.
+2. Office address: "[Office address to be confirmed], Dubai, UAE"
+3. Licence No: "[Licence No. to be confirmed]" in the disclaimer.
+4. Stats: 10+ years / 5,000+ clients / 100% - these are GM's numbers,
+   carried over as structure only. Send the client's real numbers.
+5. Services, visa prices (Albania AED 850 etc.) and packages (Business
+   Setup from AED 12k etc.) are GM's structure, carried over. Confirm
+   or send the client's own list and prices.
+6. Special Offer for Indian Citizens: kept with FS name, confirm if
+   the client wants this offer at all.
+7. contact.php: SMTP password is EMPTY (GM's password was NOT copied).
+   The form will not send email until the client's own email password
+   is set in contact.php.
+8. ai-nav.php: Gemini API key is EMPTY (GM's key was NOT copied).
+   The AI Guide widget is also not loaded in index.html, same as GM.
+   Provide a key only if the client wants the AI widget.
+
+FILES
+- index.html (single page, all sections)
+- contact.php (contact form handler)
+- ai-nav.php + assets/js/ai-nav.js (AI widget backend, inactive)
+- assets/css/style.css, assets/js/script.js
+- assets/images/ (FS logos + generic Dubai/service photos from GM)
+
+UPLOAD: upload the contents of this folder to public_html, same as GM.
