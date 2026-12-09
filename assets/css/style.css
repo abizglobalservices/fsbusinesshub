@@ -148,8 +148,8 @@ html.js-anim .reveal{opacity:1;transform:none;transition:none}
 .slide.active:nth-child(odd){animation:heroKenBurnsIn 3s ease-out forwards}
 .slide.active:nth-child(even){animation:heroKenBurnsOut 3s ease-out forwards}
 .hero-logo-bg{z-index:1}
-.hero-bg-logo{opacity:.65;animation:heroLogoSpin 20s linear infinite;transform-origin:center center}
-.hero-overlay{background:linear-gradient(180deg,rgba(10,25,47,.55) 0%,rgba(10,25,47,.62) 50%,rgba(10,25,47,.8) 100%);z-index:2}
+.hero-bg-logo{opacity:.92;animation:heroLogoSpin 20s linear infinite;transform-origin:center center}
+.hero-overlay{background:linear-gradient(180deg,rgba(10,25,47,.38) 0%,rgba(10,25,47,.42) 50%,rgba(10,25,47,.62) 100%);z-index:2}
 .hero-content{position:relative;z-index:3;width:100%;flex:1;display:grid;align-content:center;min-height:0}
 .hero-slide-content{grid-area:1/1;width:100%;opacity:0;visibility:hidden;pointer-events:none}
 .hero-slide-content.active{opacity:1;visibility:visible;pointer-events:auto}
@@ -255,3 +255,20 @@ html.js-anim .reveal{opacity:1;transform:none;transition:none}
 @media (max-width:768px){
 .nav-list{top:80px}
 }
+
+/* ---- FS v2 fixes (2026-12-09) ---- */
+/* 1. Hero watermark: opacity raised .65 -> .92 in the v14 rule above, overlay lightened, so the FS logo is clearly visible but still a watermark behind the text. */
+/* 2. Package buttons were cut off: .full-width is width:100% AND .package-card a has 30px side margins, so 100% + 60px overflowed the card. Inside a package card the button must be width:auto so margin + button fits the card, centred. */
+.packages-grid .package-card > a{width:auto !important;box-sizing:border-box;margin-left:30px !important;margin-right:30px !important;margin-bottom:30px;display:flex;justify-content:center;text-align:center}
+.packages-grid .package-card > a.btn-outline-light{width:auto !important}
+@media (max-width:768px){
+.packages-grid .package-card > a{margin-left:15px !important;margin-right:15px !important;margin-bottom:20px}
+.packages-grid .package-card.popular{transform:none}
+}
+/* 3. Disclaimer: clean card instead of two long plain paragraphs. */
+.disclaimer-box{background:#f8f9fa;border-top:1px solid #e5e7eb;padding:36px 0}
+.disclaimer-card{max-width:760px;margin:0 auto;background:#fff;border:1px solid #ececec;border-radius:14px;padding:26px 30px;text-align:center;box-shadow:0 4px 18px rgba(0,0,0,.05)}
+.disclaimer-title{font-size:.78rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#1a1a1a;margin:0 0 12px !important}
+.disclaimer-card p{font-size:.9rem;line-height:1.65;color:#636e72;margin:0 0 10px !important;max-width:none}
+.disclaimer-card p:last-child{margin-bottom:0 !important}
+@media (max-width:768px){.disclaimer-card{padding:22px 20px}}
