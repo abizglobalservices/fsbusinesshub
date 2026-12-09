@@ -272,3 +272,63 @@ html.js-anim .reveal{opacity:1;transform:none;transition:none}
 .disclaimer-card p{font-size:.9rem;line-height:1.65;color:#636e72;margin:0 0 10px !important;max-width:none}
 .disclaimer-card p:last-child{margin-bottom:0 !important}
 @media (max-width:768px){.disclaimer-card{padding:22px 20px}}
+
+/* ---- FS v3 animations and UI (2026-12-09) ---- */
+/* 7. Scroll progress bar + shrinking header */
+#scroll-progress{position:fixed;top:0;left:0;height:3px;width:0;background:#f7b731;z-index:1002}
+header{transition:height .3s ease,box-shadow .3s ease}
+header.shrink{height:64px}
+header.shrink .logo img{height:56px;margin-top:0}
+@media (max-width:768px){header.shrink{height:64px}header.shrink .logo img{height:56px}}
+/* 1. Scroll reveal for every section (JS adds .fs-reveal, then .fs-visible) */
+.fs-reveal{opacity:0;transform:translateY(26px);transition:opacity .65s ease,transform .65s cubic-bezier(.22,.61,.36,1)}
+.fs-reveal.fs-visible{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.fs-reveal{opacity:1;transform:none;transition:none}}
+/* 6. Service card hover: lift + image zoom (strengthens the existing hover) */
+@media (hover:hover){
+.modern-service-card:hover,.visa-card:hover,.package-card:hover{transform:translateY(-6px);box-shadow:0 14px 28px rgba(0,0,0,.16)}
+.modern-service-card:hover .modern-card-image{transform:scale(1.06)}
+.visa-card:hover .visa-img-container{transform:scale(1.03)}
+.visa-img-container{transition:transform .5s ease}
+}
+/* 3. Globe */
+.globe-wrap{display:flex;gap:32px;align-items:center;background:#111;color:#fff;border-radius:16px;padding:28px;margin-bottom:36px;flex-wrap:wrap}
+.globe-canvas-holder{flex:0 0 340px;margin:0 auto}
+#globe-canvas{width:320px;height:320px;max-width:82vw;max-height:82vw;display:block;margin:0 auto;cursor:grab;touch-action:none}
+#globe-canvas:active{cursor:grabbing}
+.globe-fallback-note{font-size:.82rem;color:#b2bec3;text-align:center;margin-top:8px}
+.globe-side{flex:1;min-width:260px}
+.globe-side h3{font-size:1.5rem;margin-bottom:10px;color:#fff}
+.globe-side p{color:#b2bec3;margin-bottom:16px}
+.globe-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.globe-chip{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:6px 14px;font-size:.85rem;font-family:inherit;cursor:pointer;transition:all .2s ease}
+.globe-chip:hover,.globe-chip.active{background:#f7b731;color:#1a1a1a;border-color:#f7b731;font-weight:600}
+.globe-home{font-size:.85rem !important}
+.globe-dot-white{display:inline-block;width:10px;height:10px;border-radius:50%;background:#fff;margin-right:6px;vertical-align:middle}
+@media (max-width:768px){.globe-wrap{padding:20px}.globe-canvas-holder{flex:1 1 100%}.globe-side{text-align:center}.globe-chips{justify-content:center}}
+/* 4. How it works stepper */
+.how-section{background:#f4f7f6}
+.how-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;position:relative}
+.how-steps::before{content:'';position:absolute;top:62px;left:12%;right:12%;height:2px;background:#e0e0e0;z-index:0}
+.how-step{position:relative;z-index:1;text-align:center;background:#fff;border-radius:14px;padding:28px 20px;box-shadow:0 4px 18px rgba(0,0,0,.05);opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
+.how-step.step-visible{opacity:1;transform:none}
+.how-number{width:68px;height:68px;border-radius:50%;background:#1a1a1a;color:#f7b731;font-size:1.6rem;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;border:3px solid #f7b731}
+.how-step h3{font-size:1.25rem;margin-bottom:10px}
+.how-step p{color:#636e72;font-size:.95rem}
+@media (max-width:768px){.how-steps{grid-template-columns:1fr}.how-steps::before{display:none}}
+/* 5. Testimonials slider */
+.testimonials-section{background:#fff}
+.testimonials-slider{position:relative;max-width:760px;margin:0 auto;min-height:260px}
+.testimonial-slide{position:absolute;top:0;left:0;width:100%;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .5s ease,transform .5s ease;text-align:center;background:#f8f9fa;border:1px solid #ececec;border-radius:16px;padding:36px 32px}
+.testimonial-slide.active{opacity:1;visibility:visible;transform:none;position:relative}
+.testimonial-sample{font-size:.72rem;font-weight:700;letter-spacing:2px;color:#999;margin-bottom:12px}
+.testimonial-stars{color:#f7b731;font-size:1.3rem;letter-spacing:3px;margin-bottom:16px}
+.testimonial-text{font-size:1.1rem;line-height:1.7;color:#2d3436;font-style:italic;margin-bottom:20px}
+.testimonial-name{font-weight:700;color:#1a1a1a;margin-bottom:2px}
+.testimonial-role{font-size:.88rem;color:#636e72}
+.testimonial-controls{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:24px}
+.testimonial-dots{display:flex;gap:8px}
+.testimonial-dot{width:10px;height:10px;border-radius:50%;border:0;background:#ccc;cursor:pointer;padding:0}
+.testimonial-dot.active{background:#1a1a1a;transform:scale(1.25)}
+.testimonial-note{text-align:center;font-size:.85rem;color:#999;margin-top:18px}
+@media (max-width:768px){.testimonial-slide{padding:28px 20px}.testimonial-text{font-size:1rem}}
