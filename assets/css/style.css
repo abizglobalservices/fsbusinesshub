@@ -353,3 +353,6 @@ section[id]{scroll-margin-top:90px}
 .how-arrow-head{width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;border-top:12px solid #f7b731;opacity:0;transition:opacity .3s ease;margin-top:2px}
 .how-arrow.done .how-arrow-head{opacity:1}
 @media (max-width:768px){.how-arrow{height:64px}.how-arrow-line{height:48px}}
+
+/* v3.6: floating buttons flush to the right edge on mobile */
+@media (max-width:768px){.floating-socials{right:12px;bottom:20px;align-items:flex-end;gap:10px}}
