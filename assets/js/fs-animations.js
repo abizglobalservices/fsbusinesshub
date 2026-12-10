@@ -98,12 +98,19 @@
           return;
         }
         var vh = window.innerHeight || 800;
-        // Step 1: visible once the section is well in view.
-        var r0 = steps[0].getBoundingClientRect();
-        if (r0.top < vh * 0.85) steps[0].classList.add('step-visible');
+        // Fail-safe: if the arrow divs are ever missing, or a step has
+        // scrolled into view on its own, show it anyway. A step must
+        // never stay invisible forever.
+        steps.forEach(function (st) {
+          if (st.getBoundingClientRect().top < vh * 0.85) st.classList.add('step-visible');
+        });
+        if (arrows.length === 0) {
+          steps.forEach(function (st) { st.classList.add('step-visible'); });
+          return;
+        }
         arrows.forEach(function (a, i) {
           var r = a.getBoundingClientRect();
-          var p = (vh * 0.8 - r.top) / r.height;
+          var p = (vh * 0.85 - r.top) / (r.height * 1.2);
           p = Math.max(0, Math.min(1, p));
           a.style.setProperty('--draw', p.toFixed(3));
           if (p >= 1) { a.classList.add('done'); if (steps[i + 1]) steps[i + 1].classList.add('step-visible'); }
