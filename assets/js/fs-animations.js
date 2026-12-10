@@ -185,38 +185,61 @@
         camera.position.z = 3.6;
         var group = new THREE.Group();
         scene.add(group);
-        // Wireframe sphere + faint solid sphere behind it
-        var globe = new THREE.Mesh(
-          new THREE.SphereGeometry(R, 28, 20),
-          new THREE.MeshBasicMaterial({ color: 0x1a1a1a, wireframe: true, transparent: true, opacity: 0.28 })
-        );
+        // Photorealistic Earth: NASA Blue Marble texture (public domain,
+        // NASA Visible Earth, same source eChalk credits for its globe).
+        // We do NOT copy eChalk's own files or code; this is our own
+        // Three.js globe using the freely available NASA texture.
+        var TEX = 'https://unpkg.com/three-globe/example/img/';
+        var earthMat = new THREE.MeshPhongMaterial({ color: 0x223344, shininess: 12, specular: new THREE.Color(0x2a2a2a) });
+        var globe = new THREE.Mesh(new THREE.SphereGeometry(R, 64, 48), earthMat);
         group.add(globe);
-        var inner = new THREE.Mesh(
-          new THREE.SphereGeometry(R * 0.985, 28, 20),
-          new THREE.MeshBasicMaterial({ color: 0x111111, transparent: true, opacity: 0.55 })
+        var clouds = null;
+        var loader = new THREE.TextureLoader();
+        loader.setCrossOrigin('anonymous');
+        function srgb(tex) { if (tex && THREE.SRGBColorSpace) tex.colorSpace = THREE.SRGBColorSpace; return tex; }
+        loader.load(TEX + 'earth-blue-marble.jpg', function (tex) {
+          earthMat.map = srgb(tex); earthMat.color.set(0xffffff); earthMat.needsUpdate = true;
+        }, undefined, function () {
+          // Texture failed: fall back to the old wireframe look, never blank.
+          globe.material = new THREE.MeshBasicMaterial({ color: 0x1a1a1a, wireframe: true, transparent: true, opacity: 0.28 });
+          globeWrap.classList.add('globe-fallback');
+        });
+        loader.load(TEX + 'earth-topology.png', function (tex) { earthMat.bumpMap = tex; earthMat.bumpScale = 0.05; earthMat.needsUpdate = true; });
+        loader.load(TEX + 'earth-water.png', function (tex) { earthMat.specularMap = tex; earthMat.needsUpdate = true; });
+        loader.load(TEX + 'earth-clouds.png', function (tex) {
+          clouds = new THREE.Mesh(
+            new THREE.SphereGeometry(R * 1.018, 48, 32),
+            new THREE.MeshLambertMaterial({ map: srgb(tex), transparent: true, opacity: 0.45, depthWrite: false })
+          );
+          group.add(clouds);
+        });
+        // Sun light + soft fill so the night side is not pitch black.
+        scene.add(new THREE.AmbientLight(0x7788aa, 0.85));
+        var sun = new THREE.DirectionalLight(0xffffff, 1.5);
+        sun.position.set(5, 2, 4);
+        scene.add(sun);
+        // Blue atmosphere glow (fresnel shader, back side).
+        var atmo = new THREE.Mesh(
+          new THREE.SphereGeometry(R * 1.18, 48, 32),
+          new THREE.ShaderMaterial({
+            vertexShader: 'varying vec3 vN; void main(){ vN = normalize(normalMatrix * normal); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+            fragmentShader: 'varying vec3 vN; void main(){ float i = pow(0.62 - dot(vN, vec3(0.0, 0.0, 1.0)), 3.0); gl_FragColor = vec4(0.35, 0.6, 1.0, 1.0) * i; }',
+            blending: THREE.AdditiveBlending, side: THREE.BackSide, transparent: true
+          })
         );
-        group.add(inner);
-        // Surface dots for texture, cheap
-        var dotGeo = new THREE.BufferGeometry();
-        var dotPos = [];
-        for (var i = 0; i < 700; i++) {
-          var v = new THREE.Vector3().randomDirection().multiplyScalar(R * 1.002);
-          dotPos.push(v.x, v.y, v.z);
-        }
-        dotGeo.setAttribute('position', new THREE.Float32BufferAttribute(dotPos, 3));
-        group.add(new THREE.Points(dotGeo, new THREE.PointsMaterial({ color: 0x9a9a9a, size: 0.014 })));
+        scene.add(atmo);
         // Gold markers
         var markerMat = new THREE.MeshBasicMaterial({ color: 0xf7b731 });
         var markers = [];
         places.forEach(function (p) {
-          var m = new THREE.Mesh(new THREE.SphereGeometry(0.045, 12, 12), markerMat);
-          m.position.copy(latLonToVec(p.lat, p.lon, R * 1.01));
+          var m = new THREE.Mesh(new THREE.SphereGeometry(0.055, 12, 12), markerMat);
+          m.position.copy(latLonToVec(p.lat, p.lon, R * 1.03));
           m.userData.name = p.name;
           group.add(m); markers.push(m);
         });
         // UAE home marker, slightly larger, white
-        var home = new THREE.Mesh(new THREE.SphereGeometry(0.06, 12, 12), new THREE.MeshBasicMaterial({ color: 0xffffff }));
-        home.position.copy(latLonToVec(24.45, 54.38, R * 1.01));
+        var home = new THREE.Mesh(new THREE.SphereGeometry(0.07, 12, 12), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+        home.position.copy(latLonToVec(24.45, 54.38, R * 1.03));
         group.add(home);
 
         var visible = false, dragging = false, lastX = 0, lastY = 0, velX = 0;
@@ -261,6 +284,7 @@
           if (!dragging && !reduceMotion) { rotY += 0.0022; velX *= 0.95; rotY += velX; }
           group.rotation.y = rotY;
           group.rotation.x = rotX;
+          if (clouds && !dragging && !reduceMotion) clouds.rotation.y += 0.0006;
           renderer.render(scene, camera);
         }
         resize();
