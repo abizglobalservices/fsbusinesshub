@@ -342,3 +342,14 @@ section[id]{scroll-margin-top:90px}
 
 /* v3.3: floating Facebook + Instagram always visible next to WhatsApp */
 .float-ig,.float-fb{opacity:1 !important;visibility:visible !important;transform:translateY(0) !important}
+
+/* v3.4: How It Works becomes a vertical scroll timeline */
+.how-steps{display:flex;flex-direction:column;align-items:center;max-width:640px;margin:0 auto;gap:0}
+.how-steps::before{display:none}
+.how-step{width:100%;max-width:560px}
+.how-arrow{height:76px;display:flex;flex-direction:column;align-items:center;flex-shrink:0}
+.how-arrow-line{position:relative;width:3px;height:58px;background:#e0e0e0;border-radius:2px;overflow:hidden}
+.how-arrow-fill{position:absolute;top:0;left:0;width:100%;height:calc(var(--draw,0)*100%);background:#f7b731}
+.how-arrow-head{width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;border-top:12px solid #f7b731;opacity:0;transition:opacity .3s ease;margin-top:2px}
+.how-arrow.done .how-arrow-head{opacity:1}
+@media (max-width:768px){.how-arrow{height:64px}.how-arrow-line{height:48px}}
