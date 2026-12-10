@@ -293,8 +293,9 @@ header.shrink .logo img{height:56px;margin-top:0}
 }
 /* 3. Globe */
 .globe-wrap{display:flex;gap:32px;align-items:center;background:#111;color:#fff;border-radius:16px;padding:28px;margin-bottom:36px;flex-wrap:wrap}
-.globe-canvas-holder{flex:0 0 340px;margin:0 auto}
-#globe-canvas{width:320px;height:320px;max-width:82vw;max-height:82vw;display:block;margin:0 auto;cursor:grab;touch-action:none}
+.globe-canvas-holder{flex:0 0 320px;margin:0 auto}
+.globe-selected{min-height:26px;text-align:center;font-weight:700;font-size:1rem;color:#f7b731;margin-bottom:6px}
+#globe-canvas{width:300px;height:300px;max-width:78vw;max-height:78vw;display:block;margin:0 auto;cursor:grab;touch-action:none}
 #globe-canvas:active{cursor:grabbing}
 .globe-fallback-note{font-size:.82rem;color:#b2bec3;text-align:center;margin-top:8px}
 .globe-side{flex:1;min-width:260px}
@@ -332,3 +333,9 @@ header.shrink .logo img{height:56px;margin-top:0}
 .testimonial-dot.active{background:#1a1a1a;transform:scale(1.25)}
 .testimonial-note{text-align:center;font-size:.85rem;color:#999;margin-top:18px}
 @media (max-width:768px){.testimonial-slide{padding:28px 20px}.testimonial-text{font-size:1rem}}
+
+/* v3.2: anchor jumps must land exactly, below the fixed header */
+html{scroll-behavior:smooth}
+section[id]{scroll-margin-top:90px}
+#visa-grid{scroll-margin-top:100px}
+#contact-form{scroll-margin-top:90px}
