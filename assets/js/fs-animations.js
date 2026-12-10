@@ -83,27 +83,43 @@
       counters.forEach(animateCount);
     }
 
-    /* ---------- 4. How-it-works stepper ---------- */
+    /* ---------- 4. How-it-works stepper: vertical scroll timeline ---------- */
+    /* Step 1 shows first. Each gold arrow draws itself top-to-bottom as
+       the user scrolls down to it; only when an arrow is fully drawn does
+       the next step appear, then the next arrow, then step 3. */
     var stepper = document.getElementById('how-it-works');
     if (stepper) {
       var steps = stepper.querySelectorAll('.how-step');
-      if (reduceMotion || !('IntersectionObserver' in window)) {
-        steps.forEach(function (s) { s.classList.add('step-visible'); });
-        stepper.classList.add('steps-done');
-      } else {
-        var stepObs = new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              steps.forEach(function (s, i) {
-                setTimeout(function () { s.classList.add('step-visible'); }, i * 220);
-              });
-              setTimeout(function () { stepper.classList.add('steps-done'); }, 500);
-              stepObs.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.3 });
-        stepObs.observe(stepper);
+      var arrows = stepper.querySelectorAll('.how-arrow');
+      function updateHow() {
+        if (reduceMotion) {
+          steps.forEach(function (st) { st.classList.add('step-visible'); });
+          arrows.forEach(function (a) { a.style.setProperty('--draw', 1); a.classList.add('done'); });
+          return;
+        }
+        var vh = window.innerHeight || 800;
+        // Step 1: visible once the section is well in view.
+        var r0 = steps[0].getBoundingClientRect();
+        if (r0.top < vh * 0.85) steps[0].classList.add('step-visible');
+        arrows.forEach(function (a, i) {
+          var r = a.getBoundingClientRect();
+          var p = (vh * 0.8 - r.top) / r.height;
+          p = Math.max(0, Math.min(1, p));
+          a.style.setProperty('--draw', p.toFixed(3));
+          if (p >= 1) { a.classList.add('done'); if (steps[i + 1]) steps[i + 1].classList.add('step-visible'); }
+          else { a.classList.remove('done'); }
+        });
+        if (steps.length && arrows.length === 0) stepper.classList.add('steps-done');
       }
+      var howTicking = false;
+      function onHowScroll() {
+        if (howTicking) return;
+        howTicking = true;
+        requestAnimationFrame(function () { updateHow(); howTicking = false; });
+      }
+      window.addEventListener('scroll', onHowScroll, { passive: true });
+      window.addEventListener('resize', onHowScroll);
+      updateHow();
     }
 
     /* ---------- 5. Testimonials slider (SAMPLE reviews only) ---------- */
