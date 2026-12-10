@@ -67,3 +67,8 @@ UAE marker stay exactly as before, on top of the photo globe. If the
 texture ever fails to load, the globe falls back to the wireframe look
 instead of going blank. eChalk's own files/code were NOT copied (their
 site forbids it); only the same NASA source imagery they credit is used.
+
+v3.2 (2026-12-10) - View All Countries fix: the link pointed to #contact
+(the footer), so it jumped to the bottom of the page. It now points to
+#visa-grid, the full country list below the globe. Added scroll-margin
+so anchor jumps land below the fixed header, plus smooth scrolling.

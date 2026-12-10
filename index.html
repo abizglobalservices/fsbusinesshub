@@ -7,7 +7,7 @@
     <title>FS Business Hub - Your Gateway to Success</title>
     <link rel="icon" type="image/png" sizes="64x64" href="assets/images/favicon.png?v=19">
     <link rel="apple-touch-icon" href="assets/images/fs-logo.png">
-    <link rel="stylesheet" href="assets/css/style.css?v=21">
+    <link rel="stylesheet" href="assets/css/style.css?v=22">
     <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"></noscript>
     <link rel="preload" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
@@ -592,11 +592,12 @@
                     <h2>Visa Services</h2>
                     <p>Fast, reliable visa processing. We handle the paperwork.</p>
                 </div>
-                <a href="#contact" class="view-all-link">View All Countries <i class="fas fa-arrow-right"></i></a>
+                <a href="#visa-grid" class="view-all-link">View All Countries <i class="fas fa-arrow-right"></i></a>
             </div>
 
             <div class="globe-wrap" id="globe-wrap">
                 <div class="globe-canvas-holder">
+                    <div class="globe-selected" id="globe-selected">Drag the globe &middot; tap a gold marker or a country below</div>
                     <canvas id="globe-canvas" aria-label="Interactive 3D globe showing our visa countries"></canvas>
                     <p class="globe-fallback-note">Interactive globe: drag to rotate. Tap a country below to find it.</p>
                 </div>
@@ -617,7 +618,7 @@
                 </div>
             </div>
 
-            <div class="visa-grid">
+            <div class="visa-grid" id="visa-grid">
                 <!-- Albania -->
                 <div class="visa-card">
                     <div class="visa-img-container lazy-bg" data-bg="assets/images/hero-skyline.webp">
@@ -1192,7 +1193,7 @@
     </script>
     <script src="assets/js/script.js?v=19" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.152.2/three.min.js" defer></script>
-    <script src="assets/js/fs-animations.js?v=4" defer></script>
+    <script src="assets/js/fs-animations.js?v=5" defer></script>
     <!-- ===== Contact Form Popup Modal ===== -->
     <div id="formPopupOverlay" style="
         display:none;position:fixed;inset:0;z-index:9999;
