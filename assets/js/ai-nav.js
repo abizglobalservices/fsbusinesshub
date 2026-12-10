@@ -8,7 +8,7 @@
 
     // ── Config ────────────────────────────────────────────────
     const API_ENDPOINT = 'ai-nav.php';
-    const WHATSAPP_NUM = '971000000000';
+    const WHATSAPP_NUM = '971505962361';
     const TYPING_DELAY = 600;   // ms before showing typing indicator
     const MAX_HISTORY = 20;    // max chat bubbles
 
