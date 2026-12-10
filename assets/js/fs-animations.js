@@ -166,7 +166,7 @@
           { name: 'Canada', lat: 56.13, lon: -106.34 },
           { name: 'Schengen (Europe)', lat: 48.85, lon: 2.35 }
         ];
-        var R = 1.35;
+        var R = 1.12;
         function latLonToVec(lat, lon, r) {
           var phi = (90 - lat) * Math.PI / 180;
           var theta = (lon + 180) * Math.PI / 180;
@@ -176,13 +176,13 @@
             r * Math.sin(phi) * Math.sin(theta)
           );
         }
-        var size = globeWrap.clientWidth > 400 ? 320 : Math.max(260, (globeWrap.clientWidth || 320) - 32);
+        var size = globeWrap.clientWidth > 400 ? 300 : Math.max(240, (globeWrap.clientWidth || 300) - 32);
         var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
         renderer.setSize(size, size);
         var scene = new THREE.Scene();
         var camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
-        camera.position.z = 3.6;
+        camera.position.z = 4.3;
         var group = new THREE.Group();
         scene.add(group);
         // Photorealistic Earth: NASA Blue Marble texture (public domain,
@@ -232,29 +232,32 @@
         var markerMat = new THREE.MeshBasicMaterial({ color: 0xf7b731 });
         var markers = [];
         places.forEach(function (p) {
-          var m = new THREE.Mesh(new THREE.SphereGeometry(0.055, 12, 12), markerMat);
+          var m = new THREE.Mesh(new THREE.SphereGeometry(0.05, 12, 12), markerMat);
           m.position.copy(latLonToVec(p.lat, p.lon, R * 1.03));
-          m.userData.name = p.name;
+          m.userData.name = p.name; m.userData.lat = p.lat; m.userData.lon = p.lon;
           group.add(m); markers.push(m);
         });
+        var labelEl = document.getElementById('globe-selected');
+        var prices = { 'Albania': 'AED 850', 'Algeria': 'AED 550', 'Australia': 'AED 1,500', 'Bahrain': 'AED 450', 'USA': 'AED 950', 'UK': 'AED 850', 'Canada': 'AED 1,200', 'Schengen (Europe)': 'AED 650' };
         // UAE home marker, slightly larger, white
-        var home = new THREE.Mesh(new THREE.SphereGeometry(0.07, 12, 12), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+        var home = new THREE.Mesh(new THREE.SphereGeometry(0.065, 12, 12), new THREE.MeshBasicMaterial({ color: 0xffffff }));
         home.position.copy(latLonToVec(24.45, 54.38, R * 1.03));
-        group.add(home);
+        home.userData.name = 'UAE'; home.userData.lat = 24.45; home.userData.lon = 54.38; home.userData.home = true;
+        group.add(home); markers.push(home);
 
         var visible = false, dragging = false, lastX = 0, lastY = 0, velX = 0;
         var rotY = 0.6, rotX = 0.15;
         function resize() {
-          var s = globeWrap.clientWidth > 400 ? 320 : Math.max(260, (globeWrap.clientWidth || 320) - 32);
+          var s = globeWrap.clientWidth > 400 ? 300 : Math.max(240, (globeWrap.clientWidth || 300) - 32);
           renderer.setSize(s, s);
         }
         window.addEventListener('resize', resize);
-        canvas.addEventListener('pointerdown', function (e) { dragging = true; lastX = e.clientX; lastY = e.clientY; canvas.setPointerCapture(e.pointerId); });
+        canvas.addEventListener('pointerdown', function (e) { animating = false; dragging = true; lastX = e.clientX; lastY = e.clientY; canvas.setPointerCapture(e.pointerId); });
         canvas.addEventListener('pointermove', function (e) {
           if (!dragging) return;
           velX = (e.clientX - lastX) * 0.005;
           rotY += velX; rotX += (e.clientY - lastY) * 0.003;
-          rotX = Math.max(-0.6, Math.min(0.6, rotX));
+          rotX = Math.max(-1.1, Math.min(1.1, rotX));
           lastX = e.clientX; lastY = e.clientY;
         });
         function endDrag() { dragging = false; }
@@ -267,21 +270,52 @@
         } else { visible = true; }
         document.addEventListener('visibilitychange', function () { visible = !document.hidden; });
         var chips = document.querySelectorAll('.globe-chip');
+        var animating = false, targetRotY = 0.6, targetRotX = 0.15;
+        var autoPauseUntil = 0;
+        function selectPlace(name, lat, lon, isHome) {
+          // Exact centring: rotate Y so the place's longitude faces the
+          // camera, then tilt X by its latitude. (Three.js Euler order
+          // XYZ applies Y first, then X, so this lands on the marker.)
+          var v = latLonToVec(lat, lon, 1);
+          targetRotY = Math.atan2(-v.x, v.z);
+          targetRotX = lat * Math.PI / 180;
+          animating = true; autoPauseUntil = Date.now() + 10000;
+          markers.forEach(function (m) { m.scale.setScalar(m.userData.name === name ? 1.7 : 1); });
+          if (labelEl) labelEl.textContent = isHome ? 'UAE \u00b7 Our home base' : (name + ' \u00b7 Visa from ' + (prices[name] || ''));
+          chips.forEach(function (c) { c.classList.toggle('active', !isHome && c.textContent.trim() === (name === 'Schengen (Europe)' ? 'Schengen' : name)); });
+        }
         chips.forEach(function (chip) {
           chip.addEventListener('click', function () {
             var lat = parseFloat(chip.getAttribute('data-lat'));
             var lon = parseFloat(chip.getAttribute('data-lon'));
-            // Rotate the globe so the chosen place faces the camera (approx.)
-            rotY = -((lon + 180) * Math.PI / 180) + Math.PI / 2;
-            rotX = 0.15;
-            chips.forEach(function (c) { c.classList.remove('active'); });
-            chip.classList.add('active');
+            selectPlace(chip.textContent.trim() === 'Schengen' ? 'Schengen (Europe)' : chip.textContent.trim(), lat, lon, false);
           });
+        });
+        // Click a gold marker (not a drag): select it, show its name above.
+        var raycaster = new THREE.Raycaster();
+        var downX = 0, downY = 0;
+        canvas.addEventListener('pointerdown', function (e) { downX = e.clientX; downY = e.clientY; });
+        canvas.addEventListener('pointerup', function (e) {
+          if (Math.abs(e.clientX - downX) > 6 || Math.abs(e.clientY - downY) > 6) return;
+          var rect = canvas.getBoundingClientRect();
+          var mx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+          var my = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+          raycaster.setFromCamera({ x: mx, y: my }, camera);
+          var hits = raycaster.intersectObjects(markers);
+          if (hits.length) {
+            var m = hits[0].object;
+            selectPlace(m.userData.name, m.userData.lat || (places.filter(function (p) { return p.name === m.userData.name; })[0] || {}).lat, m.userData.lon || (places.filter(function (p) { return p.name === m.userData.name; })[0] || {}).lon, !!m.userData.home);
+          }
         });
         function tick() {
           requestAnimationFrame(tick);
           if (!visible || document.hidden) return;
-          if (!dragging && !reduceMotion) { rotY += 0.0022; velX *= 0.95; rotY += velX; }
+          if (animating && !dragging) {
+            var dY = targetRotY - rotY;
+            dY = Math.atan2(Math.sin(dY), Math.cos(dY));
+            rotY += dY * 0.12; rotX += (targetRotX - rotX) * 0.12;
+            if (Math.abs(dY) < 0.005 && Math.abs(targetRotX - rotX) < 0.005) animating = false;
+          } else if (!dragging && !reduceMotion && Date.now() > autoPauseUntil) { rotY += 0.0022; velX *= 0.95; rotY += velX; }
           group.rotation.y = rotY;
           group.rotation.x = rotX;
           if (clouds && !dragging && !reduceMotion) clouds.rotation.y += 0.0006;
