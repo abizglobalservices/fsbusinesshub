@@ -58,3 +58,12 @@ v3 (2026-12-09) - Animations and UI:
 6. Service card hover lift + image zoom
 7. Shrinking header + gold scroll progress bar
 Note: GitHub Pages is static only, contact.php and ai-nav.php do not run there.
+
+v3.1 (2026-12-10) - photorealistic globe: the wireframe globe is replaced
+with a real Earth photo texture (NASA Blue Marble, public domain, via
+unpkg three-globe), plus cloud layer, bump/topology, ocean shine and a
+blue atmosphere glow. Gold markers for the 8 visa countries and the white
+UAE marker stay exactly as before, on top of the photo globe. If the
+texture ever fails to load, the globe falls back to the wireframe look
+instead of going blank. eChalk's own files/code were NOT copied (their
+site forbids it); only the same NASA source imagery they credit is used.
