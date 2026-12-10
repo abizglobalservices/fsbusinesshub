@@ -54,7 +54,7 @@
                         <div class="ai-bubble">
                             👋 <strong>Assalam o Alaikum!</strong> Main FS Business Hub ka AI Guide hun.<br><br>
                             Aap koi bhi service ke baare mein pooch sakte hain — main detail mein jawab dunga aur us section par bhi le jaonga! 🚀<br><br>
-                            <em>✅ Visa | 🏢 Business | 🌟 Golden Visa | 💼 PRO Services</em><br>
+                            <em>✅ Visa | 🏢 Business | 💼 PRO Services</em><br>
                             <em>(English, Urdu, Hindi, Arabic — sab chalega!)</em>
                         </div>
                         <div class="ai-time">${getTime()}</div>
