@@ -1,7 +1,7 @@
 <?php
 /**
  * Contact Form Email Handler
- * Hostinger SMTP — sends submissions to info@fsbusinesshub.com
+ * Hostinger SMTP — sends submissions to Shanawargondal53@gmail.com
  */
 
 // Only accept POST
@@ -30,11 +30,11 @@ if (empty($name) || empty($email) || !filter_var($email, FILTER_VALIDATE_EMAIL))
 // ─── Hostinger SMTP Configuration ────────────────────────────────
 $smtp_host  = 'smtp.hostinger.com';
 $smtp_port  = 587;           // STARTTLS — use 465 for SSL if needed
-$smtp_user  = 'info@fsbusinesshub.com';
+$smtp_user  = 'Shanawargondal53@gmail.com';
 $smtp_pass  = ''; // TODO: client to provide their email password
-$from_email = 'info@fsbusinesshub.com';
+$from_email = 'Shanawargondal53@gmail.com';
 $from_name  = 'FS Business Hub Website';
-$to_email   = 'info@fsbusinesshub.com';
+$to_email   = 'Shanawargondal53@gmail.com';
 $to_name    = 'FS Business Hub';
 // ─────────────────────────────────────────────────────────────────
 

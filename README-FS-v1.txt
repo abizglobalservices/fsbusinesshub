@@ -85,3 +85,16 @@ unique live link with the same stamp, e.g.
 https://abizglobalservices.github.io/fsbusinesshub/?v=35
 so no browser or CDN ever serves the previous cached copy. Current
 stamp: v35 (Golden Visa removal, v3.5).
+
+v3.6 (2026-12-10) - Floating buttons on mobile moved fully to the right
+edge (right:12px, bottom:20px, right-aligned stack) instead of sitting
+40px in from the edge. Stamp v36.
+
+v3.8 (2026-12-10) - REAL client details received from Sardar (WhatsApp):
+WhatsApp/phone +971 50 596 2361 (all 23 wa.me links), licence 9854626,
+email Shanawargondal53@gmail.com, office Al Muteena, Deira, Dubai, UAE,
+business hours Always Open (24/7). Footer GM address (17 A St, Al
+Khabaisi) also replaced with the client's address. Stamp v38.
+Note: contact.php now sends to the client's Gmail, but SMTP password
+is still empty, so the form still will not send email until the
+client's email credentials are set on PHP hosting.

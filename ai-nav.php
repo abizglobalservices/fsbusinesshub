@@ -130,9 +130,9 @@ We process tourist & business visas for:
 - 24/7 customer support
 
 ## CONTACT:
-- Office: [Office address to be confirmed], Dubai, UAE
-- Phone: +971 00 000 0000
-- Email: info@fsbusinesshub.com
+- Office: Al Muteena, Deira, Dubai, UAE
+- Phone: +971 50 596 2361
+- Email: Shanawargondal53@gmail.com
 - WhatsApp: Available
 - Hours: Monday-Saturday, 9 AM - 7 PM
 
