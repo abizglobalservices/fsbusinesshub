@@ -310,30 +310,9 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    // ---------------------------------------------------------
-    // Floating Socials Speed Dial (Mobile Support)
-    // ---------------------------------------------------------
-    const floatingSocials = document.querySelector('.floating-socials');
-    const floatWa = document.querySelector('.float-wa');
-    if (floatingSocials && floatWa) {
-        floatWa.addEventListener('click', function (e) {
-            // On mobile, if not already active, prevent navigation and expand
-            if (window.innerWidth <= 768) {
-                if (!floatingSocials.classList.contains('active')) {
-                    e.preventDefault();
-                    floatingSocials.classList.add('active');
-                }
-                // Else (already active), let the click go to WhatsApp
-            }
-        });
-
-        // Clicking outside closes it
-        document.addEventListener('click', function (e) {
-            if (!floatingSocials.contains(e.target)) {
-                floatingSocials.classList.remove('active');
-            }
-        });
-    }
+    // Floating social buttons (WhatsApp, Facebook, Instagram) are all
+    // always visible now, so no speed-dial expand step is needed and
+    // the first tap on WhatsApp must go straight to WhatsApp.
 
 });
 
