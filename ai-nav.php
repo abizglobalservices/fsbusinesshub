@@ -22,8 +22,8 @@ define('GEMINI_URL',     'https://generativelanguage.googleapis.com/v1beta/model
 $sections = [
     '#home'         => 'Home page, top of website, hero section, main page',
     '#visa-services'=> 'Visa services, country visas, Albania, Algeria, Australia, Bahrain, USA, UK, Canada, Schengen, tourist visa, business visa, travel visa, apply visa',
-    '#services'     => 'Core services, freelance visa, new business setup, office ejari, golden visa, company formation, trade license, pro services',
-    '#packages'     => 'Packages, pricing, golden visa package, freelance visa package, business setup package, deals, offers, cost',
+    '#services'     => 'Core services, freelance visa, new business setup, office ejari, company formation, trade license, pro services',
+    '#packages'     => 'Packages, pricing, freelance visa package, business setup package, deals, offers, cost',
     '#why-us'       => 'Why choose us, about us, expert team, fast processing, transparent pricing, 24/7 support, reasons, benefits',
     '#why-us' => 'Testimonials, reviews, client reviews, feedback, what clients say, success stories, why choose us, trust, happy clients',
     '#contact-form' => 'Contact, contact form, get in touch, enquiry, send message, email, phone, reach out',
@@ -93,14 +93,6 @@ FS BUSINESS HUB — COMPLETE KNOWLEDGE BASE
 - Fast processing: same day possible
 - We handle all government portals (DED, RERA)
 
-### 4. Golden Visa (10 Years)
-- Long-term UAE residency — 10 years renewable
-- For: Investors, Entrepreneurs, Specialized Talents, Scientists, Doctors, Engineers, Graduates
-- Investment requirement: AED 2 million+ (property or business)
-- Benefits: Sponsor family, domestic workers, no sponsor needed, travel freely
-- No annual renewal needed
-- Price: Contact us for current rates
-
 ### 5. PRO Services
 - Emirates ID renewal
 - Visa stamping & renewal
@@ -126,7 +118,6 @@ We process tourist & business visas for:
 - Processing: Express available
 
 ## PACKAGES:
-1. Golden Visa Package: 10-year residency, family sponsorship, 100% ownership
 2. Freelance Visa Package: 2-year residency, no office required, bank account assistance (Best Seller)
 3. Business Setup Package: From AED 12,000 — Trade license + Office Ejari + 1 Visa + PRO Support
 
@@ -152,7 +143,7 @@ $sectionList
 
 ## NAVIGATION RULES:
 - Visa for any country → "#visa-services"
-- Freelance visa, business setup, ejari, golden visa, PRO → "#services"
+- Freelance visa, business setup, ejari, PRO → "#services"
 - Pricing, packages, deals → "#packages"
 - Reviews/testimonials → "#testimonials"
 - Contact/enquire → "#contact-form"

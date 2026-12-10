@@ -72,3 +72,16 @@ v3.2 (2026-12-10) - View All Countries fix: the link pointed to #contact
 (the footer), so it jumped to the bottom of the page. It now points to
 #visa-grid, the full country list below the globe. Added scroll-margin
 so anchor jumps land below the fixed header, plus smooth scrolling.
+
+v3.5 (2026-12-10) - Golden Visa / Golden Permit removed completely at
+Sardar's request: hero slide + dot, services slider card, Popular
+Packages card, testimonial (replaced with a Business Setup sample),
+contact-form dropdown option, and the Special Offer mention. Hero now
+has 3 slides, services slider 6 cards, packages 2 cards.
+
+Cache-busting rule (2026-12-10, Sardar's instruction): EVERY update gets
+one new version stamp on ALL local assets (CSS, JS, images) plus a
+unique live link with the same stamp, e.g.
+https://abizglobalservices.github.io/fsbusinesshub/?v=35
+so no browser or CDN ever serves the previous cached copy. Current
+stamp: v35 (Golden Visa removal, v3.5).
