@@ -378,3 +378,9 @@ html,body{overflow-x:hidden;max-width:100%}
   .how-step{max-width:100%}
   .contact-form-card,.contact-info-card{padding:26px 20px}
 }
+
+/* v3.11 (2026-12-11): mobile menu gap fix. The menu was fixed at
+   top:80px (100px on tablet) while the header shrinks to 64px on
+   scroll, leaving a 16px (36px tablet) empty strip. top:100% keeps
+   the menu flush under the header at any header height. */
+@media (max-width:1280px){.nav-list{top:100%}}
