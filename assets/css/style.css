@@ -356,3 +356,25 @@ section[id]{scroll-margin-top:90px}
 
 /* v3.6: floating buttons flush to the right edge on mobile */
 @media (max-width:768px){.floating-socials{right:12px;bottom:20px;align-items:flex-end;gap:10px}}
+
+/* v3.9 (2026-12-11): readable visa card sub-text, mobile fit-to-screen, footer credit */
+.visa-sub-text{color:#3d3d3d;font-weight:500}
+html,body{overflow-x:hidden;max-width:100%}
+.footer-credit{margin-top:8px}
+.footer-credit a{color:#f7b731;font-weight:600}
+.footer-credit a:hover{text-decoration:underline}
+@media (max-width:768px){
+  .container{padding:0 16px}
+  header .container{padding:0 12px}
+  .logo img{height:auto;max-height:58px;max-width:62vw;width:auto}
+  .section{padding:56px 0}
+  .section-header h2{font-size:1.9rem}
+  .hero-content h1{font-size:2.05rem;line-height:1.2}
+  .hero-content p{font-size:1rem}
+  .packages-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr;gap:28px}
+  img,video,canvas{max-width:100%}
+  .globe-wrap,.globe-canvas-holder,.globe-side{max-width:100%}
+  .how-step{max-width:100%}
+  .contact-form-card,.contact-info-card{padding:26px 20px}
+}
