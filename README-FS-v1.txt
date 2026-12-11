@@ -98,3 +98,12 @@ Khabaisi) also replaced with the client's address. Stamp v38.
 Note: contact.php now sends to the client's Gmail, but SMTP password
 is still empty, so the form still will not send email until the
 client's email credentials are set on PHP hosting.
+
+v3.9 (2026-12-11, Sardar voice-call changes) - Visa card sub-text
+("Tourist & Business") darkened from #b2bec3 to #3d3d3d on all 8 cards;
+Latest Updates / Instagram reels placeholder section deleted (client
+Instagram page not made yet); mobile fit-to-screen fixes (logo capped
+at 62vw, overflow-x hidden, single-column packages/footer, smaller
+headings); footer credit "Design and Developed by Abiz Global
+Services" linking to abizglobalservices.com. Stamp v39. Reviews
+section untouched (hold, Sardar decision pending).
