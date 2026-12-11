@@ -107,3 +107,10 @@ at 62vw, overflow-x hidden, single-column packages/footer, smaller
 headings); footer credit "Design and Developed by Abiz Global
 Services" linking to abizglobalservices.com. Stamp v39. Reviews
 section untouched (hold, Sardar decision pending).
+
+v3.10 (2026-12-11, Sardar decision) - Testimonials: SAMPLE labelling and
+"Sample Client" names removed. Draft review lines kept/written with
+service + city attribution only (Business Setup Client, Dubai;
+Freelance Permit Client, Dubai; UAE Visa Client, Sharjah), NO invented
+personal names. Replace with the client's real reviews when they
+arrive. Stamp v40.
