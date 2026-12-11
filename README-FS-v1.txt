@@ -114,3 +114,8 @@ service + city attribution only (Business Setup Client, Dubai;
 Freelance Permit Client, Dubai; UAE Visa Client, Sharjah), NO invented
 personal names. Replace with the client's real reviews when they
 arrive. Stamp v40.
+
+v3.11 (2026-12-11) - Mobile menu gap fix: menu was top:80px while the
+header shrinks to 64px on scroll, leaving a 16px gap (reproduced at
+390x844 before fixing). Menu now top:100%, always flush under the
+header. Stamp v41.
